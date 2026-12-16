@@ -94,6 +94,7 @@ internal sealed class ExactSession
     private readonly WebPage _page;
     private readonly PageMailbox _messages = PageInbox.Listen(PageCommand.Prefix);
     private readonly GameModifiers _modifiers;
+    private readonly PetIntimacy _intimacy;
     private readonly Measuring _measuring;
     private readonly LabelBook _book = new();
     private readonly Cadence _modifierCheck = new(ModifierCheckSeconds);
@@ -113,10 +114,11 @@ internal sealed class ExactSession
     private bool _wasMeasuringAtLastSave;
 
     /// <param name="isChinese">Whether the game is in Simplified Chinese right now; the chips' words follow it.</param>
-    public ExactSession(WebPage page, GameModifiers modifiers, Measuring measuring, Func<bool> isChinese, Action<string> log)
+    public ExactSession(WebPage page, GameModifiers modifiers, PetIntimacy intimacy, Measuring measuring, Func<bool> isChinese, Action<string> log)
     {
         _page = page;
         _modifiers = modifiers;
+        _intimacy = intimacy;
         _measuring = measuring;
         _isChinese = isChinese;
         _log = log;
@@ -351,6 +353,8 @@ internal sealed class ExactSession
     {
         var facts = GameMessage.Read(game.Message);
 
+        if (facts.Menu != null) CheckIntimacy();
+
         if (_measuring.Measurer == null) return _book.AnswerGame(game.Seq, facts);
 
         var state = facts.Menu == null ? null : ReadMenu();
@@ -360,6 +364,17 @@ internal sealed class ExactSession
         if (facts.Products.Count > 0) _measuring.Trace.Write(TraceText.Recipes(facts.Products.Count, answer.Recipes));
 
         return _book.AnswerGame(game.Seq, answer);
+    }
+
+    /// <summary>
+    /// Read when a menu opens, which is when the game works out the amount for its buttons, so there is no timer. A
+    /// changed amount is resent before the menu's answer, for menus the page already holds numbers for.
+    /// </summary>
+    private void CheckIntimacy()
+    {
+        var resend = _book.UpdateIntimacy(_intimacy.Read());
+
+        if (resend != null && _isPageReady) SendLabels(resend);
     }
 
     /// <summary>Never throws: without the menu state, menu chips keep the game's estimates.</summary>

@@ -91,4 +91,32 @@ public class ChipLabelsTests
     {
         Assert.Null(ChipLabels.For("Satiety:-99999999999", Modifiers.None));
     }
+
+    /// <summary>The preview always says Intimacy:+1; the real gain is the fraction the game works out for the menu.</summary>
+    [Fact]
+    public void An_intimacy_chip_shows_the_pets_real_gain_with_no_estimate_mark()
+    {
+        var labels = ChipLabels.For("Morale:+3;Intimacy:+1;Stamina:-5", Modifiers.None, intimacy: 0.36f)!;
+
+        Assert.Equal(new ChipLabel(ChipKind.Gain, "+", "+0.36", null), labels[1]);
+        Assert.Equal("~+3", labels[0].Shown);
+        Assert.Equal("~" + Minus + "5", labels[2].Shown);
+    }
+
+    [Fact]
+    public void An_intimacy_chip_with_no_reading_is_left_as_the_page_draws_it()
+    {
+        var label = ChipLabels.For("Morale:+3;Intimacy:+1", Modifiers.None)![1];
+
+        Assert.Equal(new ChipLabel(ChipKind.Gain, "+", null, null), label);
+    }
+
+    /// <summary>The +1 in the preview is a stand in, so it is never shown as a number.</summary>
+    [Fact]
+    public void An_intimacy_chip_never_shows_the_previews_placeholder()
+    {
+        var label = ChipLabels.For("Intimacy:+1", Modifiers.None, intimacy: 0f)![0];
+
+        Assert.Null(label.Shown);
+    }
 }

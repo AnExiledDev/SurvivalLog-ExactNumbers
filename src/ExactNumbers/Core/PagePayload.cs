@@ -16,21 +16,29 @@ namespace ExactNumbers.Core;
 public static class PagePayload
 {
     /// <param name="isChinese">Whether the chips' words and hover text are written in Simplified Chinese.</param>
-    public static string Labels(IEnumerable<string> keys, Modifiers modifiers, MeasureStore? measured, bool isChinese) =>
-        "{" + string.Join(",", keys.Select(key => JsText.Literal(key) + ":" + Chips(LabelsFor(key, modifiers, measured, isChinese)))) + "}";
+    /// <param name="intimacy">What the pet's next petting or play adds to Intimacy; null when unknown.</param>
+    public static string Labels(IEnumerable<string> keys, Modifiers modifiers, MeasureStore? measured, bool isChinese, float? intimacy) =>
+        "{" + string.Join(",", keys.Select(key => JsText.Literal(key) + ":" + Chips(LabelsFor(key, modifiers, measured, isChinese, intimacy)))) + "}";
 
     /// <param name="labelKeys">The keys whose labels go with the answer; the page already holds the others.</param>
-    public static string Game(int seq, GameAnswer answer, IEnumerable<string> labelKeys, Modifiers modifiers, MeasureStore? measured, bool isChinese) =>
+    public static string Game(
+        int seq,
+        GameAnswer answer,
+        IEnumerable<string> labelKeys,
+        Modifiers modifiers,
+        MeasureStore? measured,
+        bool isChinese,
+        float? intimacy) =>
         "{\"seq\":" + seq.ToString(CultureInfo.InvariantCulture) +
         ",\"menu\":" + Menu(answer.Menu) +
         ",\"recipes\":" + Recipes(answer.Recipes) +
-        ",\"labels\":" + Labels(labelKeys, modifiers, measured, isChinese) + "}";
+        ",\"labels\":" + Labels(labelKeys, modifiers, measured, isChinese, intimacy) + "}";
 
-    private static IReadOnlyList<ChipLabel>? LabelsFor(string key, Modifiers modifiers, MeasureStore? measured, bool isChinese)
+    private static IReadOnlyList<ChipLabel>? LabelsFor(string key, Modifiers modifiers, MeasureStore? measured, bool isChinese, float? intimacy)
     {
         var (site, preview) = LabelKey.Parse(key);
 
-        return ChipLabels.For(preview, modifiers, site, measured, isChinese);
+        return ChipLabels.For(preview, modifiers, site, measured, isChinese, intimacy);
     }
 
     private static string Menu(KeyedMenu? menu) =>

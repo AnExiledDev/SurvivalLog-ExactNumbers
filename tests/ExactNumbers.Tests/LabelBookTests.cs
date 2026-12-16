@@ -327,4 +327,52 @@ public class LabelBookTests
 
         Assert.StartsWith("{\"seq\":4,\"menu\":null,\"recipes\":{\"r1\":\"@500/7/Satiety:+30\"},\"labels\":{\"@500/7/Satiety:+30\":[{", new LabelBook().AnswerGame(4, answer));
     }
+
+    private const string PetMenu = "Morale:+3;Intimacy:+1;Stamina:-5";
+
+    [Fact]
+    public void Answers_show_the_latest_intimacy_gain()
+    {
+        var book = new LabelBook();
+
+        book.UpdateIntimacy(0.9f);
+
+        Assert.Contains("\"s\":\"+0.9\"", book.AnswerGame(1, Menu("SelectMenu", PetMenu)));
+    }
+
+    /// <summary>Each petting lowers the next gain, so a pet menu the page already holds needs its new number.</summary>
+    [Fact]
+    public void A_new_intimacy_gain_resends_only_the_previews_with_an_intimacy_chip()
+    {
+        var book = new LabelBook();
+
+        book.AnswerGame(1, Menu("SelectMenu", PetMenu, "Satiety:-12"));
+
+        var resend = book.UpdateIntimacy(0.36f);
+
+        Assert.NotNull(resend);
+        Assert.Contains("\"s\":\"+0.36\"", resend);
+        Assert.DoesNotContain("\"Satiety:-12\":", resend);
+    }
+
+    [Fact]
+    public void The_same_intimacy_gain_resends_nothing()
+    {
+        var book = new LabelBook();
+
+        book.UpdateIntimacy(0.36f);
+        book.AnswerGame(1, Menu("SelectMenu", PetMenu));
+
+        Assert.Null(book.UpdateIntimacy(0.36f));
+    }
+
+    [Fact]
+    public void A_new_intimacy_gain_with_no_pet_menu_sent_resends_nothing()
+    {
+        var book = new LabelBook();
+
+        book.AnswerGame(1, Menu("SelectMenu", "Satiety:-12"));
+
+        Assert.Null(book.UpdateIntimacy(0.36f));
+    }
 }

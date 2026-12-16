@@ -18,6 +18,7 @@ public sealed class LabelBook
     private MeasureStore? _measured;
     private Modifiers _modifiers = Modifiers.None;
     private bool _isChinese;
+    private float? _intimacy;
 
     /// <param name="measured">What was measured, or null to show the game's estimates only, as 0.1.0 did.</param>
     public LabelBook(MeasureStore? measured = null)
@@ -33,7 +34,7 @@ public sealed class LabelBook
     {
         Remember(key);
 
-        return PagePayload.Labels(new[] { key }, _modifiers, _measured, _isChinese);
+        return PagePayload.Labels(new[] { key }, _modifiers, _measured, _isChinese, _intimacy);
     }
 
     /// <summary>
@@ -47,7 +48,7 @@ public sealed class LabelBook
 
         foreach (var key in unsent) Remember(key);
 
-        return PagePayload.Game(seq, answer, unsent, _modifiers, _measured, _isChinese);
+        return PagePayload.Game(seq, answer, unsent, _modifiers, _measured, _isChinese, _intimacy);
     }
 
     /// <summary>The same with no furniture functions known, as when measuring is off.</summary>
@@ -71,6 +72,19 @@ public sealed class LabelBook
         _isChinese = isChinese;
 
         return ResendAll();
+    }
+
+    /// <param name="intimacy">What the pet's next petting or play adds to Intimacy; null when there is no pet to read.</param>
+    /// <returns>The payload to resend for the keys with an Intimacy chip when the amount changed and the page holds some; otherwise null.</returns>
+    public string? UpdateIntimacy(float? intimacy)
+    {
+        if (Nullable.Equals(intimacy, _intimacy)) return null;
+
+        _intimacy = intimacy;
+
+        var keys = _sent.Where(HasIntimacyChip).OrderBy(key => key, StringComparer.Ordinal).ToList();
+
+        return keys.Count == 0 ? null : PagePayload.Labels(keys, _modifiers, _measured, _isChinese, _intimacy);
     }
 
     /// <summary>Measured numbers come from this store from now on; null shows only the game's estimates.</summary>
@@ -103,7 +117,7 @@ public sealed class LabelBook
 
         keys.Sort(StringComparer.Ordinal);
 
-        return PagePayload.Labels(keys, _modifiers, _measured, _isChinese);
+        return PagePayload.Labels(keys, _modifiers, _measured, _isChinese, _intimacy);
     }
 
     private static bool Contains(IReadOnlyCollection<MeasureSite> sites, MeasureSite site)
@@ -120,7 +134,10 @@ public sealed class LabelBook
     public void PageReloaded() => _sent.Clear();
 
     private string? ResendAll() =>
-        _sent.Count == 0 ? null : PagePayload.Labels(_sent.OrderBy(key => key, StringComparer.Ordinal), _modifiers, _measured, _isChinese);
+        _sent.Count == 0 ? null : PagePayload.Labels(_sent.OrderBy(key => key, StringComparer.Ordinal), _modifiers, _measured, _isChinese, _intimacy);
+
+    private static bool HasIntimacyChip(string key) =>
+        PreviewText.Parse(LabelKey.Parse(key).Preview)?.Any(part => part.Stat == Stat.Intimacy && !part.IsCap) == true;
 
     private void Remember(string key)
     {

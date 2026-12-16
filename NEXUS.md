@@ -9,6 +9,7 @@ When you hover an action on an object, Survival Log shows what it does to satiet
 [size=5]Main features[/size]
 [list]
 [*][b]Numbers instead of marks[/b]: every + or - chip in an object's action menu tooltip and in the crafting table's product tooltip shows a number.[/*]
+[*][b]Pet Intimacy[/b]: in your pet's action menu, the heart chip shows exactly how much Intimacy the action gives, such as +0.36, instead of a single +.[/*]
 [*][b]Measured numbers[/b]: when you finish using an object, the mod notes what the action really did and shows that from then on, without the ~.[/*]
 [*][b]Your character's modifiers[/b]: the game scales every satiety, mood, energy and life change by your character's traits, buffs and conditions. By default the numbers include that scaling. When the scaling changes a number, the chip's hover text also gives the number before scaling. You can turn this off in the config.[/*]
 [*][b]Safe fallback[/b]: if anything does not look the way the mod expects, the tooltip stays exactly as the game drew it, or keeps the game's estimate.[/*]
@@ -47,7 +48,7 @@ Max chips already show their number and are left alone. With the Action Speed mo
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.1.21671. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24311. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url] (BepInEx 6.0.0-be.788, IL2CPP). Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.19.0 or newer. Exact Numbers does not load without it. The Toolkit finds the game's menus and tooltips, passes the numbers to the game's screens, and lets a change to ApplyModifiers on the Mod Manager's Mods screen take effect without a restart.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -83,6 +84,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-ExactNumb
 [size=5]主要功能[/size]
 [list]
 [*][b]数字代替符号[/b]：物件交互菜单的提示和工作台产物提示里的每个 + 或 - 标签都会显示数字。[/*]
+[*][b]宠物亲密[/b]：在宠物的交互菜单里，爱心标签会显示这个动作具体能增加多少亲密，比如 +0.36，而不是一个 +。[/*]
 [*][b]实测数字[/b]：每次用完一个物件，模组都会记下这个动作实际带来的变化，之后就显示这个数字，不再带 ~。[/*]
 [*][b]计入角色倍率[/b]：游戏会按角色的特质、增益和状态换算每次饱腹、心态、精力和生命的变化。数字默认已计入这个倍率。倍率改变了数字时，标签的悬停提示里还会写出换算前的数字。可以在配置中关闭。[/*]
 [*][b]安全回退[/b]：只要有任何地方和模组预想的不一样，提示就保持游戏原样，或继续显示游戏的预估值。[/*]
@@ -120,7 +122,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-ExactNumb
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.1.21671。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24311。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]（BepInEx 6.0.0-be.788，IL2CPP），请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.19.0 或更新版本。没有它本模组不会加载。它为本模组找到游戏的菜单和提示框，在本模组和游戏界面之间传递数值，并让在 Mod Manager 的「模组」界面修改的 ApplyModifiers 无需重启即可生效。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]

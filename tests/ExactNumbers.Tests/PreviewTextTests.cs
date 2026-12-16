@@ -71,4 +71,27 @@ public class PreviewTextTests
         Assert.Equal("+5", PreviewText.VanillaText(new PreviewPart(true, Stat.Morale, 5)));
         Assert.Equal("\u221240", PreviewText.VanillaText(new PreviewPart(true, Stat.Vitality, -40)));
     }
+
+    /// <summary>A pet's menu buttons list Intimacy between Morale and Stamina, and the object menu draws a chip for it.</summary>
+    [Fact]
+    public void Intimacy_is_a_chip_like_the_other_stats()
+    {
+        var parts = PreviewText.Parse("Morale:+3;Intimacy:+1;Stamina:-5");
+
+        Assert.Equal(new[]
+        {
+            new PreviewPart(false, Stat.Morale, 3),
+            new PreviewPart(false, Stat.Intimacy, 1),
+            new PreviewPart(false, Stat.Stamina, -5),
+        }, parts);
+    }
+
+    [Theory]
+    [InlineData(1, "+")]
+    [InlineData(40, "+")]
+    [InlineData(-200, "−")]
+    public void An_intimacy_chip_shows_one_mark_whatever_its_size(int amount, string marks)
+    {
+        Assert.Equal(marks, PreviewText.VanillaText(new PreviewPart(false, Stat.Intimacy, amount)));
+    }
 }

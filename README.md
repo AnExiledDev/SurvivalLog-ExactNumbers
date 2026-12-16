@@ -7,6 +7,7 @@ When you hover an action on an object (sleep, eat, reinforce a door), Survival L
 ## Features
 
 - **Numbers instead of marks**: every + or - chip in an object's action menu tooltip and in the crafting table's product tooltip shows a number.
+- **Pet Intimacy**: in your pet's action menu, the heart chip shows exactly how much Intimacy the action gives, such as `+0.36`, instead of a single +. The game works out this amount itself, so it has no `~`.
 - **Measured numbers**: when you finish using an object, the mod notes what the action really did to your character and shows that from then on, without the `~`. See [Measured and estimated](#measured-and-estimated).
 - **Your character's modifiers**: the game scales every satiety, mood, energy and life change by your character's traits, buffs and conditions. By default the numbers include that scaling. When the scaling changes a number, the chip's hover text also gives the number before scaling. Hover text only shows in tooltips that stay open while you move the mouse onto them. Turn `ApplyModifiers` off to see the numbers unscaled.
 - **Safe fallback**: if anything does not look the way the mod expects, the tooltip stays exactly as the game drew it, or keeps the game's estimate.
@@ -59,7 +60,7 @@ A few more things to know:
 
 ## Requirements
 
-- Survival Log 1.1.21671. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.24311. Built for this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game, version `6.0.0-be.788`.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.19.0 or newer. Exact Numbers does not load without it. The Toolkit finds the game's menus and tooltips, passes the numbers to the game's screens, and lets a change to ApplyModifiers on the Mod Manager's Mods screen take effect without a restart.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.

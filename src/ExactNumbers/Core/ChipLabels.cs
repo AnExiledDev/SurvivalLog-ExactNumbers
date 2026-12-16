@@ -28,15 +28,25 @@ public static class ChipLabels
     /// </summary>
     public const string EstimateMark = "~";
 
+    /// <summary>A pet's Intimacy moves by as little as a few hundredths (Config_Pet: curve 0.1 times tier rate 0.6).</summary>
+    public const int IntimacyDecimals = 2;
+
     /// <param name="site">The furniture function the chips belong to, when known.</param>
     /// <param name="measured">What was measured; a chip with a usable measurement shows it instead of the estimate.</param>
     /// <param name="isChinese">Whether the game is in Simplified Chinese; the chip's words and hover text follow it.</param>
+    /// <param name="intimacy">What the pet's next petting or play adds to Intimacy, as the game works it out; null when unknown.</param>
     /// <returns>One label per chip the page draws for this preview, in page order; null when the preview cannot be matched.</returns>
-    public static IReadOnlyList<ChipLabel>? For(string? raw, Modifiers modifiers, MeasureSite? site = null, MeasureStore? measured = null, bool isChinese = false)
+    public static IReadOnlyList<ChipLabel>? For(
+        string? raw,
+        Modifiers modifiers,
+        MeasureSite? site = null,
+        MeasureStore? measured = null,
+        bool isChinese = false,
+        float? intimacy = null)
     {
         var parts = PreviewText.Parse(raw);
 
-        return parts?.Select(part => Label(part, modifiers, RecordFor(part, site, measured), isChinese)).ToList();
+        return parts?.Select(part => Label(part, modifiers, RecordFor(part, site, measured), isChinese, intimacy)).ToList();
     }
 
     public static string KindName(ChipKind kind) => kind switch
@@ -64,13 +74,16 @@ public static class ChipLabels
         return measured.Find(new MeasureKey(known, part.Stat));
     }
 
-    private static ChipLabel Label(PreviewPart part, Modifiers modifiers, MeasureRecord? record, bool isChinese)
+    private static ChipLabel Label(PreviewPart part, Modifiers modifiers, MeasureRecord? record, bool isChinese, float? intimacy)
     {
         var vanilla = PreviewText.VanillaText(part);
 
         if (part.IsCap) return new ChipLabel(ChipKind.Cap, vanilla, null, null);
 
         var kind = part.IsGain ? ChipKind.Gain : ChipKind.Cost;
+
+        if (part.Stat == Stat.Intimacy) return Intimacy(kind, vanilla, part, intimacy);
+
         var ratio = modifiers.RatioFor(part.Stat, part.IsGain);
 
         if (record != null && IsShowable(record, part)) return Measured(kind, vanilla, record, ratio, isChinese);
@@ -79,6 +92,17 @@ public static class ChipLabels
 
         return record is { IsFillTo: true } ? estimate with { Title = estimate.Title + Texts.FillToNote.Pick(isChinese) } : estimate;
     }
+
+    /// <summary>
+    /// The game draws Intimacy as a bare + since a pet gets a fraction of a point at a time (SelectMenu.html:511-513), and
+    /// the preview always says 1 (PetManager.PreviewAttrIntimacy). The real amount is the one the game works out for the
+    /// menu (PetManager.PreviewActiveIntimacy, called from FillInteractPreview), which is exactly what AddActiveIntimacy
+    /// then adds, so it is shown without the estimate mark. Without it the chip stays as the game drew it.
+    /// </summary>
+    private static ChipLabel Intimacy(ChipKind kind, string vanilla, PreviewPart part, float? intimacy) =>
+        part.IsGain && intimacy is { } gain && gain > 0
+            ? new ChipLabel(kind, vanilla, AmountText.Format(gain, IntimacyDecimals), null)
+            : new ChipLabel(kind, vanilla, null, null);
 
     /// <summary>
     /// A fill-to function has no single amount, so it keeps the estimate. So does a measurement whose direction disagrees

@@ -32,4 +32,12 @@ public class AmountTextTests
     {
         Assert.StartsWith("\u2212", AmountText.Format(-1));
     }
+
+    [Fact]
+    public void More_decimals_can_be_asked_for_and_trailing_zeros_are_dropped()
+    {
+        Assert.Equal("+0.04", AmountText.Format(0.036, 2));
+        Assert.Equal("+0.9", AmountText.Format(0.9, 2));
+        Assert.Equal("−0.36", AmountText.Format(-0.36, 2));
+    }
 }

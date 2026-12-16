@@ -20,7 +20,7 @@ namespace ExactNumbers;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.exactnumbers";
-    private const string Version = "0.3.8";
+    private const string Version = "0.3.9";
 
     /// <summary>Exiled's Toolkit: page messages, the page script's install, live settings and the game reads all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -55,7 +55,7 @@ public sealed class Plugin : BasePlugin
         var hooks = new PatchKit(new Harmony(Guid), log.Write);
         var measuring = Measurements(hooks, log);
         var page = new WebPage(typeof(Plugin).Assembly, "ExactNumbers.page.js", "window.__slexactnumbers", PageCommand.Prefix + "noscript", log.Write);
-        var session = new ExactSession(page, new GameModifiers(log.Write), measuring, GameLanguage.IsChinese, log.Write);
+        var session = new ExactSession(page, new GameModifiers(log.Write), new PetIntimacy(log.Write), measuring, GameLanguage.IsChinese, log.Write);
 
         LiveSettings.Watch(() => session.Use(isEnabled.Value, measure.Value, traceLog.Value), isEnabled, measure, traceLog);
         LiveSettings.Watch(applyModifiers, isApplying =>
