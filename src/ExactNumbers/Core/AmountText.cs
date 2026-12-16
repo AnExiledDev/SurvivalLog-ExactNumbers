@@ -6,7 +6,7 @@ namespace ExactNumbers.Core;
 /// <summary>How a number is written in a chip: signed like the page's own marks, whole numbers bare, others to one decimal.</summary>
 public static class AmountText
 {
-    private const char MinusSign = '−';
+    private const char MinusSign = '\u2212';
 
     /// <param name="decimals">How many decimals a fraction keeps; trailing zeros are dropped.</param>
     public static string Format(double amount, int decimals = 1)

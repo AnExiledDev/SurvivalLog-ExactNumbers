@@ -38,6 +38,6 @@ public class AmountTextTests
     {
         Assert.Equal("+0.04", AmountText.Format(0.036, 2));
         Assert.Equal("+0.9", AmountText.Format(0.9, 2));
-        Assert.Equal("−0.36", AmountText.Format(-0.36, 2));
+        Assert.Equal("\u22120.36", AmountText.Format(-0.36, 2));
     }
 }

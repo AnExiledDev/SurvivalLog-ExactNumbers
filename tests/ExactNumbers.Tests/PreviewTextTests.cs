@@ -89,7 +89,7 @@ public class PreviewTextTests
     [Theory]
     [InlineData(1, "+")]
     [InlineData(40, "+")]
-    [InlineData(-200, "−")]
+    [InlineData(-200, "\u2212")]
     public void An_intimacy_chip_shows_one_mark_whatever_its_size(int amount, string marks)
     {
         Assert.Equal(marks, PreviewText.VanillaText(new PreviewPart(false, Stat.Intimacy, amount)));

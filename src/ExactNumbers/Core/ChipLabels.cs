@@ -76,19 +76,19 @@ public static class ChipLabels
 
     private static ChipLabel Label(PreviewPart part, Modifiers modifiers, MeasureRecord? record, bool isChinese, float? intimacy)
     {
-        var vanilla = PreviewText.VanillaText(part);
+        var gameText = PreviewText.VanillaText(part);
 
-        if (part.IsCap) return new ChipLabel(ChipKind.Cap, vanilla, null, null);
+        if (part.IsCap) return new ChipLabel(ChipKind.Cap, gameText, null, null);
 
         var kind = part.IsGain ? ChipKind.Gain : ChipKind.Cost;
 
-        if (part.Stat == Stat.Intimacy) return Intimacy(kind, vanilla, part, intimacy);
+        if (part.Stat == Stat.Intimacy) return Intimacy(kind, gameText, part, intimacy);
 
         var ratio = modifiers.RatioFor(part.Stat, part.IsGain);
 
-        if (record != null && IsShowable(record, part)) return Measured(kind, vanilla, record, ratio, isChinese);
+        if (record != null && IsShowable(record, part)) return Measured(kind, gameText, record, ratio, isChinese);
 
-        var estimate = Estimate(kind, vanilla, part, ratio, isChinese);
+        var estimate = Estimate(kind, gameText, part, ratio, isChinese);
 
         return record is { IsFillTo: true } ? estimate with { Title = estimate.Title + Texts.FillToNote.Pick(isChinese) } : estimate;
     }
@@ -99,10 +99,10 @@ public static class ChipLabels
     /// menu (PetManager.PreviewActiveIntimacy, called from FillInteractPreview), which is exactly what AddActiveIntimacy
     /// then adds, so it is shown without the estimate mark. Without it the chip stays as the game drew it.
     /// </summary>
-    private static ChipLabel Intimacy(ChipKind kind, string vanilla, PreviewPart part, float? intimacy) =>
+    private static ChipLabel Intimacy(ChipKind kind, string gameText, PreviewPart part, float? intimacy) =>
         part.IsGain && intimacy is { } gain && gain > 0
-            ? new ChipLabel(kind, vanilla, AmountText.Format(gain, IntimacyDecimals), null)
-            : new ChipLabel(kind, vanilla, null, null);
+            ? new ChipLabel(kind, gameText, AmountText.Format(gain, IntimacyDecimals), null)
+            : new ChipLabel(kind, gameText, null, null);
 
     /// <summary>
     /// A fill-to function has no single amount, so it keeps the estimate. So does a measurement whose direction disagrees
@@ -111,31 +111,31 @@ public static class ChipLabels
     private static bool IsShowable(MeasureRecord record, PreviewPart part) =>
         !record.IsFillTo && Math.Sign(record.Low) == Math.Sign(part.Amount) && Math.Sign(record.High) == Math.Sign(part.Amount);
 
-    private static ChipLabel Estimate(ChipKind kind, string vanilla, PreviewPart part, float? ratio, bool isChinese)
+    private static ChipLabel Estimate(ChipKind kind, string gameText, PreviewPart part, float? ratio, bool isChinese)
     {
         var listed = AmountText.Format(part.Amount);
         var estimateTitle = Texts.EstimateTitle.Pick(isChinese);
 
-        if (ratio is not { } known) return new ChipLabel(kind, vanilla, EstimateMark + listed, estimateTitle);
+        if (ratio is not { } known) return new ChipLabel(kind, gameText, EstimateMark + listed, estimateTitle);
 
         var scaled = AmountText.Format(CostRatio.Apply(known, part.Amount));
         var title = scaled == listed ? estimateTitle : estimateTitle + Texts.ListedBeforeModifiers.Pick(isChinese, listed);
 
-        return new ChipLabel(kind, vanilla, EstimateMark + scaled, title);
+        return new ChipLabel(kind, gameText, EstimateMark + scaled, title);
     }
 
     /// <summary>
     /// A measured number is exact, so it carries no estimate mark. It is stored before the character's ratio and scaled by
     /// the ratio the character has now, the way the game scales every change it makes.
     /// </summary>
-    private static ChipLabel Measured(ChipKind kind, string vanilla, MeasureRecord record, float? ratio, bool isChinese)
+    private static ChipLabel Measured(ChipKind kind, string gameText, MeasureRecord record, float? ratio, bool isChinese)
     {
         var suffix = record.Kind == MeasureKind.PerHour ? Texts.PerHourSuffix.Pick(isChinese) : "";
         var unscaled = Amounts(record, 0f, isChinese) + suffix;
         var shown = ratio is { } known ? Amounts(record, known, isChinese) + suffix : unscaled;
         var title = MeasuredTitle(record, isChinese) + (shown == unscaled ? "" : Texts.BeforeModifiers.Pick(isChinese, unscaled));
 
-        return new ChipLabel(kind, vanilla, shown, title);
+        return new ChipLabel(kind, gameText, shown, title);
     }
 
     /// <summary>One number for a fixed amount; "smaller to larger" for an amount that varied between uses.</summary>
