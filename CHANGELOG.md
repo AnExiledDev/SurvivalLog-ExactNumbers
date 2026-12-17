@@ -2,7 +2,8 @@
 
 ## 0.3.9
 
-- Made for Survival Log 1.2.24311.
+- **Warning:** needs Exiled's Toolkit 0.19.0 or newer. Update the Toolkit first.
+- Made for Survival Log 1.2.24402.
 - Your pet's action menu now shows exactly how much Intimacy each action gives, such as +0.36, instead of a single +.
 
 ## 0.3.8
