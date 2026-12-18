@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using ExactNumbers.Core;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
@@ -10,12 +11,14 @@ namespace ExactNumbers.Adapters;
 /// <summary>
 /// Measuring, which the Measure setting turns on and off while the game runs. The stat hooks go in the first time it is
 /// turned on and stay in; while it is off they find no measurer and return at once. The measurements file is read the
-/// first time too, and its store is kept for the rest of the session, so turning measuring off and on reads nothing.
+/// first time too, on a worker so the frame never waits on the disk, and measuring starts once it is read. Its store is
+/// kept for the rest of the session, so turning measuring off and on reads nothing.
 /// </summary>
 internal sealed class Measuring
 {
     private readonly Func<bool> _hookStats;
     private bool? _isHooked;
+    private Task<RawFile>? _reading;
 
     /// <param name="hookStats">Puts the stat hooks in; false when they could not all be put in.</param>
     public Measuring(MeasuredFile file, RecipeSites recipes, TraceSwitch trace, Func<bool> hookStats)
@@ -40,7 +43,10 @@ internal sealed class Measuring
     public Measurer? Measurer { get; private set; }
 
     /// <summary>On the main thread, under the gate.</summary>
-    /// <returns>False when the stat hooks could not be put in; measuring then stays off for the session.</returns>
+    /// <returns>
+    /// False when the stat hooks could not be put in; measuring then stays off for the session. True while the file
+    /// is still being read, too: call again once <see cref="IsReadDone"/>.
+    /// </returns>
     public bool TurnOn()
     {
         if (Measurer != null) return true;
@@ -49,13 +55,24 @@ internal sealed class Measuring
 
         if (_isHooked != true) return false;
 
-        Store ??= File.Load();
+        if (Store == null)
+        {
+            _reading ??= Task.Run(File.Read);
+
+            if (!_reading.IsCompleted) return true;
+
+            Store = File.Load(_reading.Result);
+        }
+
         // A new measurer has no use open: what the character did while measuring was off was not watched.
         Measurer = new Measurer(Store, Trace.Write, Trace.WriteCost);
         MeasureHooks.Use(Measurer);
 
         return true;
     }
+
+    /// <summary>The file has been read on the worker, and the measurements are waiting to be made from it.</summary>
+    public bool IsReadDone => Store == null && _reading is { IsCompleted: true };
 
     /// <summary>On the main thread, under the gate.</summary>
     public void TurnOff()
@@ -96,6 +113,8 @@ internal sealed class ExactSession
     private readonly GameModifiers _modifiers;
     private readonly PetIntimacy _intimacy;
     private readonly Measuring _measuring;
+    private bool _wantsMeasuring;
+    private bool _traceLog;
     private readonly LabelBook _book = new();
     private readonly Cadence _modifierCheck = new(ModifierCheckSeconds);
     private readonly Cadence _languageCheck = new(LanguageCheckSeconds);
@@ -134,6 +153,9 @@ internal sealed class ExactSession
     /// </summary>
     public void Use(bool isEnabled, bool measure, bool traceLog)
     {
+        _wantsMeasuring = isEnabled && measure;
+        _traceLog = traceLog;
+
         lock (MeasureHooks.Gate)
         {
             var isMeasuring = isEnabled && measure && _measuring.TurnOn();
@@ -165,6 +187,9 @@ internal sealed class ExactSession
         var now = Clock.Now;
 
         if (_isOn) _page.KeepInstalled(now);
+
+        // Measuring waits for its file, which a worker reads, and starts on the first frame after.
+        if (_wantsMeasuring && _measuring.IsReadDone) Use(_isOn, measure: true, _traceLog);
 
         // The hooks hold the same lock, so the store never changes under a payload being written.
         lock (MeasureHooks.Gate)

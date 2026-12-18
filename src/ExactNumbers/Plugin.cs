@@ -71,9 +71,9 @@ public sealed class Plugin : BasePlugin
     }
 
     /// <summary>
-    /// The first menu of a session would otherwise compile the mod's message, label, save and menu-reading code on the
-    /// game's frame. WarmUp is pure .NET on objects of its own, so it runs on a worker, and then the rest of the code is
-    /// compiled without being run, so nothing here touches the game. A failure only costs that first menu its head
+    /// The first menu of a session would otherwise compile the mod's message, label and save code on the game's frame.
+    /// WarmUp is pure .NET on objects of its own, so it runs on a worker, and then the rest of the Core code is compiled
+    /// without being run, so nothing here touches the game. A failure only costs that first menu its head
     /// start, and is noted in the mod's file only (the BepInEx console is left to the game's thread).
     /// </summary>
     private static void WarmUpInBackground(ExactLog log) =>
@@ -83,9 +83,11 @@ public sealed class Plugin : BasePlugin
             {
                 WarmUp.Run();
 
+                // Only the pure .NET code: compiling a method that names a game type can load that type, and the game's
+                // types are for the main thread only.
                 foreach (var type in typeof(WarmUp).Assembly.GetTypes())
                 {
-                    if (type.Namespace is CoreNamespace or AdaptersNamespace && !typeof(UnityEngine.MonoBehaviour).IsAssignableFrom(type)) Prepare(type);
+                    if (type.Namespace == CoreNamespace) Prepare(type);
                 }
             }
             catch (Exception ex)
@@ -95,7 +97,6 @@ public sealed class Plugin : BasePlugin
         });
 
     private const string CoreNamespace = "ExactNumbers.Core";
-    private const string AdaptersNamespace = "ExactNumbers.Adapters";
     private const BindingFlags Declared = BindingFlags.DeclaredOnly | BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
     /// <summary>

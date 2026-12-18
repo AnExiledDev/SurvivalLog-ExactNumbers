@@ -77,4 +77,37 @@ public sealed class MeasuredFileTests : IDisposable
         Assert.Single(SetAside());
         Assert.False(System.IO.File.Exists(FilePath));
     }
+
+    /// <summary>The read runs on a worker, so it only reads: it logs nothing and moves nothing. Load does that later.</summary>
+    [Fact]
+    public void Reading_a_bad_file_logs_and_moves_nothing_until_it_is_loaded()
+    {
+        System.IO.File.WriteAllText(FilePath, new string(' ', (int)MeasureFile.MaxBytes + 1));
+
+        var file = File();
+        var raw = file.Read();
+
+        Assert.IsType<RawFile.TooLarge>(raw);
+        Assert.Empty(_log);
+        Assert.Empty(SetAside());
+
+        file.Load(raw);
+
+        Assert.Single(SetAside());
+        Assert.NotEmpty(_log);
+    }
+
+    [Fact]
+    public void A_file_read_on_a_worker_loads_its_measurements()
+    {
+        var sample = Sample();
+
+        File().Save(sample.Snapshot(), sample);
+
+        var file = File();
+        var raw = Task.Run(file.Read).Result;
+
+        Assert.IsType<RawFile.Text>(raw);
+        Assert.Equal(1, file.Load(raw).Count);
+    }
 }

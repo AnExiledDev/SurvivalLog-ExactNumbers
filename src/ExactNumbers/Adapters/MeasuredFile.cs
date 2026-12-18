@@ -33,9 +33,34 @@ internal sealed class MeasuredFile
     }
 
     /// <summary>Never throws: without a readable file the mod measures from scratch.</summary>
-    public MeasureStore Load()
+    public MeasureStore Load() => Load(Read());
+
+    /// <summary>
+    /// Only reads the file: no logging and nothing moved, so it is safe on a worker thread. Load then does the rest on
+    /// the main thread. Never throws.
+    /// </summary>
+    public RawFile Read()
     {
-        var text = ReadText();
+        try
+        {
+            if (File.Exists(_path) && new FileInfo(_path).Length > MeasureFile.MaxBytes) return new RawFile.TooLarge();
+
+            return new RawFile.Text(File.ReadAllText(_path, Encoding.UTF8));
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
+            return new RawFile.Missing();
+        }
+        catch (Exception ex)
+        {
+            return new RawFile.Failed(ex.Message);
+        }
+    }
+
+    /// <summary>What <see cref="Read"/> found, made into the measurements. Main thread. Never throws.</summary>
+    public MeasureStore Load(RawFile raw)
+    {
+        var text = TextOf(raw);
 
         if (text == null) return new MeasureStore();
 
@@ -50,32 +75,26 @@ internal sealed class MeasuredFile
     }
 
     /// <summary>Null when there is nothing to read, logged; a file too large to be one is set aside first.</summary>
-    private string? ReadText()
+    private string? TextOf(RawFile raw)
     {
-        try
+        switch (raw)
         {
-            if (File.Exists(_path) && new FileInfo(_path).Length > MeasureFile.MaxBytes)
-            {
+            case RawFile.Text text:
+                return text.Value;
+            case RawFile.TooLarge:
                 SetAside("it is larger than " + MeasureFile.MaxBytes + " bytes");
 
                 return null;
-            }
+            case RawFile.Failed failed:
+                // Locked by another program, or not a file: the measurements may still be in there, so nothing is saved over it.
+                _isSaveDisabled = true;
+                _log($"could not read the measurements file ({failed.Why}); measuring from scratch without saving this session, and the file is left as it is");
 
-            return File.ReadAllText(_path, Encoding.UTF8);
-        }
-        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
-        {
-            Fresh("no measurements file yet");
+                return null;
+            default:
+                Fresh("no measurements file yet");
 
-            return null;
-        }
-        catch (Exception ex)
-        {
-            // Locked by another program, or not a file: the measurements may still be in there, so nothing is saved over it.
-            _isSaveDisabled = true;
-            _log($"could not read the measurements file ({ex.Message}); measuring from scratch without saving this session, and the file is left as it is");
-
-            return null;
+                return null;
         }
     }
 
@@ -160,4 +179,20 @@ internal sealed class MeasuredFile
 
         return new MeasureStore();
     }
+}
+
+/// <summary>The measurements file as read from disk, before anything is made of it.</summary>
+internal abstract record RawFile
+{
+    private RawFile()
+    {
+    }
+
+    public sealed record Text(string Value) : RawFile;
+
+    public sealed record TooLarge : RawFile;
+
+    public sealed record Missing : RawFile;
+
+    public sealed record Failed(string Why) : RawFile;
 }
