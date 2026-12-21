@@ -57,7 +57,7 @@ public class MeasuredChipTests
     {
         var label = Label("Stamina:+20", Store(Sample(4, isRate: true)));
 
-        Assert.Equal("+4" + Texts.PerHourSuffix.En, label.Shown);
+        Assert.Equal("+4/h", label.Shown);
         Assert.Equal("Measured over 1 use, shown per in-game hour.", label.Title);
     }
 
@@ -82,7 +82,7 @@ public class MeasuredChipTests
         var label = Label("Stamina:+20", store);
 
         Assert.Equal(ChipLabels.EstimateMark + "+20", label.Shown);
-        Assert.Equal(Texts.EstimateTitle.En + Texts.FillToNote.En, label.Title);
+        Assert.Equal(Texts.EstimateTitle.En + " " + Texts.FillToNote.En, label.Title);
     }
 
     /// <summary>

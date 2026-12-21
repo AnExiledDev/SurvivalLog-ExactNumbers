@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace ExactNumbers.Core;
 
@@ -58,14 +58,8 @@ public static class ChipLabels
     };
 
     /// <summary>The text that says, in the hover, how many uses a measured number comes from.</summary>
-    public static string MeasuredTitle(MeasureRecord record, bool isChinese)
-    {
-        var uses = record.Count == 1
-            ? Texts.MeasuredOverOneUse.Pick(isChinese)
-            : Texts.MeasuredOverUses.Pick(isChinese, record.Count.ToString(CultureInfo.InvariantCulture));
-
-        return uses + (record.Kind == MeasureKind.PerHour ? Texts.PerHourNote : Texts.TotalPerUseNote).Pick(isChinese);
-    }
+    public static string MeasuredTitle(MeasureRecord record, bool isChinese) =>
+        (record.Kind == MeasureKind.PerHour ? Texts.MeasuredPerHour : Texts.MeasuredPerUse).Say(isChinese, record.Count);
 
     private static MeasureRecord? RecordFor(PreviewPart part, MeasureSite? site, MeasureStore? measured)
     {
@@ -90,7 +84,7 @@ public static class ChipLabels
 
         var estimate = Estimate(kind, gameText, part, ratio, isChinese);
 
-        return record is { IsFillTo: true } ? estimate with { Title = estimate.Title + Texts.FillToNote.Pick(isChinese) } : estimate;
+        return record is { IsFillTo: true } ? estimate with { Title = Sentences(isChinese, estimate.Title, Texts.FillToNote.Pick(isChinese)) } : estimate;
     }
 
     /// <summary>
@@ -119,7 +113,7 @@ public static class ChipLabels
         if (ratio is not { } known) return new ChipLabel(kind, gameText, EstimateMark + listed, estimateTitle);
 
         var scaled = AmountText.Format(CostRatio.Apply(known, part.Amount));
-        var title = scaled == listed ? estimateTitle : estimateTitle + Texts.ListedBeforeModifiers.Pick(isChinese, listed);
+        var title = scaled == listed ? estimateTitle : Sentences(isChinese, estimateTitle, Texts.ListedBeforeModifiers.Say(isChinese, listed));
 
         return new ChipLabel(kind, gameText, EstimateMark + scaled, title);
     }
@@ -130,10 +124,9 @@ public static class ChipLabels
     /// </summary>
     private static ChipLabel Measured(ChipKind kind, string gameText, MeasureRecord record, float? ratio, bool isChinese)
     {
-        var suffix = record.Kind == MeasureKind.PerHour ? Texts.PerHourSuffix.Pick(isChinese) : "";
-        var unscaled = Amounts(record, 0f, isChinese) + suffix;
-        var shown = ratio is { } known ? Amounts(record, known, isChinese) + suffix : unscaled;
-        var title = MeasuredTitle(record, isChinese) + (shown == unscaled ? "" : Texts.BeforeModifiers.Pick(isChinese, unscaled));
+        var unscaled = PerKind(record, Amounts(record, 0f, isChinese), isChinese);
+        var shown = ratio is { } known ? PerKind(record, Amounts(record, known, isChinese), isChinese) : unscaled;
+        var title = shown == unscaled ? MeasuredTitle(record, isChinese) : Sentences(isChinese, MeasuredTitle(record, isChinese), Texts.BeforeModifiers.Say(isChinese, unscaled));
 
         return new ChipLabel(kind, gameText, shown, title);
     }
@@ -147,6 +140,12 @@ public static class ChipLabels
         var high = CostRatio.Apply(ratio, record.High);
         var (near, far) = Math.Abs(low) <= Math.Abs(high) ? (low, high) : (high, low);
 
-        return AmountText.Format(near) + Texts.RangeJoin.Pick(isChinese) + AmountText.Format(far);
+        return Texts.Range.Say(isChinese, AmountText.Format(near), AmountText.Format(far));
     }
+
+    /// <summary>A per-hour amount says so; a total for one use stands alone.</summary>
+    private static string PerKind(MeasureRecord record, string amounts, bool isChinese) =>
+        record.Kind == MeasureKind.PerHour ? Texts.PerHour.Say(isChinese, amounts) : amounts;
+
+    private static string Sentences(bool isChinese, params string?[] sentences) => JoinTexts.Sentences(isChinese, sentences.Select(sentence => sentence ?? ""));
 }

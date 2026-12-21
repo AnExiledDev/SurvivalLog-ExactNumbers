@@ -16,7 +16,7 @@ public class WarmUpTests
 
         Assert.StartsWith("{\"seq\":1,\"menu\":{\"page\":\"SelectMenu\",\"keys\":[\"@500/301/Satiety:-12;MaxStamina:+5\"]}", payload);
         Assert.Contains("\"@500/301/Satiety:-12;MaxStamina:+5\":[{", payload);
-        Assert.Contains(Texts.MeasuredOverOneUse.En, payload);
+        Assert.Contains("Measured over 1 use", payload);
     }
 
     /// <summary>It runs on a worker beside the game; it must keep nothing between runs and touch nothing the session uses.</summary>

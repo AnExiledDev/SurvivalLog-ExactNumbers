@@ -1,5 +1,6 @@
-using System.Text.RegularExpressions;
+using System.Reflection;
 using ExactNumbers.Core;
+using ExiledToolkit.Kit;
 using Xunit;
 
 namespace ExactNumbers.Tests;
@@ -7,61 +8,39 @@ namespace ExactNumbers.Tests;
 /// <summary>Every word the mod puts on screen exists in both of the game's languages and follows the game's choice.</summary>
 public class TextsTests
 {
-    public static TheoryData<int> Indexes()
+    [Fact]
+    public void Every_line_has_both_languages_and_matching_slots()
     {
-        var data = new TheoryData<int>();
+        var problems = TextsCheck.Problems(new[] { typeof(Texts) });
 
-        for (var i = 0; i < Texts.All.Count; i++) data.Add(i);
-
-        return data;
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
     }
 
     [Fact]
-    public void Every_phrase_on_the_page_is_in_the_table()
+    public void Every_line_is_plain_text_in_english_and_chinese_in_chinese()
     {
-        Assert.Equal(10, Texts.All.Count);
-        Assert.Equal(Texts.All.Count, Texts.All.Distinct().Count());
-    }
+        var phrases = typeof(Texts).GetFields(BindingFlags.Public | BindingFlags.Static)
+            .SelectMany(field => field.GetValue(null) switch
+            {
+                Phrase phrase => new[] { phrase },
+                Counted counted => new[] { counted.One, counted.Many },
+                _ => Array.Empty<Phrase>(),
+            })
+            .ToList();
 
-    [Theory]
-    [MemberData(nameof(Indexes))]
-    public void Every_phrase_has_english_and_chinese(int index)
-    {
-        var phrase = Texts.All[index];
-
-        Assert.False(string.IsNullOrWhiteSpace(phrase.En));
-        Assert.False(string.IsNullOrWhiteSpace(phrase.Zh));
-        Assert.NotEqual(phrase.En, phrase.Zh);
-        Assert.Matches("^[ -~]+$", phrase.En);
-        Assert.Matches(@"\p{IsCJKUnifiedIdeographs}", phrase.Zh);
-    }
-
-    [Theory]
-    [MemberData(nameof(Indexes))]
-    public void A_chinese_game_gets_the_chinese_phrase_and_any_other_the_english(int index)
-    {
-        var phrase = Texts.All[index];
-
-        Assert.Equal(phrase.Zh, phrase.Pick(true));
-        Assert.Equal(phrase.En, phrase.Pick(false));
-    }
-
-    /// <summary>A translation that drops the {0} would show the words without the number they are about.</summary>
-    [Theory]
-    [MemberData(nameof(Indexes))]
-    public void Both_languages_carry_the_same_number_slots(int index)
-    {
-        var phrase = Texts.All[index];
-
-        Assert.Equal(Slots(phrase.En), Slots(phrase.Zh));
+        Assert.NotEmpty(phrases);
+        Assert.All(phrases, phrase =>
+        {
+            Assert.Matches("^[ -~]+$", phrase.En);
+            Assert.Matches(@"\p{IsCJKUnifiedIdeographs}", phrase.Zh);
+        });
     }
 
     [Fact]
-    public void A_number_slot_is_filled_in_either_language()
+    public void A_count_reads_right_in_either_language()
     {
-        Assert.Equal("Measured over 3 uses", Texts.MeasuredOverUses.Pick(false, "3"));
-        Assert.Equal("根据 3 次使用实测", Texts.MeasuredOverUses.Pick(true, "3"));
+        Assert.Equal("Measured over 1 use, shown as the total for one use.", Texts.MeasuredPerUse.Say(false, 1));
+        Assert.Equal("Measured over 1,200 uses, shown per in-game hour.", Texts.MeasuredPerHour.Say(false, 1200));
+        Assert.Equal("根据 3 次使用实测，为每次使用的总量。", Texts.MeasuredPerUse.Say(true, 3));
     }
-
-    private static string[] Slots(string text) => Regex.Matches(text, @"\{\d+\}").Select(match => match.Value).OrderBy(slot => slot).ToArray();
 }
