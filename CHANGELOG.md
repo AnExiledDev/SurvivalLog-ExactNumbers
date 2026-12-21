@@ -2,8 +2,8 @@
 
 ## 0.3.10
 
-- **Warning:** needs Exiled's Toolkit 0.38.0 or newer. Update the Toolkit first.
 - Made for Survival Log 1.2.24510.
+- **Warning:** needs Exiled's Toolkit 0.38.0 or newer. Update the Toolkit first.
 - Cleaned up how the mod keeps its text, so it can be translated. In the hover text, a use count of 1,000 or more now has a comma, like 1,200.
 
 ## 0.3.9
