@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "language": "ko-KR",
+  "name": "한국어",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "ExactNumbers.Texts.Range": {
+      "en": "{0} to {1}",
+      "zh": "{0} 至 {1}",
+      "text": "{0}에서 {1}"
+    },
+    "ExactNumbers.Texts.PerHour": {
+      "en": "{0}/h",
+      "zh": "{0}/小时",
+      "text": "{0}/시간"
+    },
+    "ExactNumbers.Texts.EstimateTitle": {
+      "en": "~ means this is the game's estimate.",
+      "zh": "~ 表示这是游戏的预估值。",
+      "text": "~ 표시는 게임의 예상치라는 뜻입니다."
+    },
+    "ExactNumbers.Texts.FillToNote": {
+      "en": "This action tops the stat up to a set level, so how much it adds depends on where the stat starts.",
+      "zh": "此动作会把该属性补到一定数值，实际增加多少取决于开始时的数值。",
+      "text": "이 행동은 능력치를 정해진 수준까지 채우므로, 실제로 늘어나는 양은 시작할 때의 수치에 따라 달라집니다."
+    },
+    "ExactNumbers.Texts.ListedBeforeModifiers": {
+      "en": "Before your modifiers, the game lists {0}.",
+      "zh": "计入角色倍率前，游戏列出的是 {0}。",
+      "text": "보정 적용 전 게임에 표시되는 값은 {0}입니다."
+    },
+    "ExactNumbers.Texts.MeasuredPerHour.One": {
+      "en": "Measured over {0} use, shown per in-game hour.",
+      "zh": "根据 {0} 次使用实测，按游戏内每小时计算。",
+      "text": "{0}회 사용해 측정한 값이며, 게임 내 1시간 기준입니다."
+    },
+    "ExactNumbers.Texts.MeasuredPerHour.Many": {
+      "en": "Measured over {0} uses, shown per in-game hour.",
+      "zh": "根据 {0} 次使用实测，按游戏内每小时计算。",
+      "text": "{0}회 사용해 측정한 값이며, 게임 내 1시간 기준입니다.",
+      "counts": {
+        "other": "{0}회 사용해 측정한 값이며, 게임 내 1시간 기준입니다."
+      }
+    },
+    "ExactNumbers.Texts.MeasuredPerUse.One": {
+      "en": "Measured over {0} use, shown as the total for one use.",
+      "zh": "根据 {0} 次使用实测，为每次使用的总量。",
+      "text": "{0}회 사용해 측정한 값이며, 1회 사용의 총량입니다."
+    },
+    "ExactNumbers.Texts.MeasuredPerUse.Many": {
+      "en": "Measured over {0} uses, shown as the total for one use.",
+      "zh": "根据 {0} 次使用实测，为每次使用的总量。",
+      "text": "{0}회 사용해 측정한 값이며, 1회 사용의 총량입니다.",
+      "counts": {
+        "other": "{0}회 사용해 측정한 값이며, 1회 사용의 총량입니다."
+      }
+    },
+    "ExactNumbers.Texts.BeforeModifiers": {
+      "en": "Before your modifiers, it is {0}.",
+      "zh": "计入角色倍率前为 {0}。",
+      "text": "보정 적용 전 값은 {0}입니다."
+    },
+    "ExactNumbers.about.Name": {
+      "en": "Exact Numbers",
+      "zh": "精确数值",
+      "text": "Exact Numbers"
+    },
+    "ExactNumbers.about.Description": {
+      "en": "Shows numbers instead of the + and - marks in action tooltips, like -10 satiety instead of two minus signs. Once you have used an action, the number is what your character really got. Until then it is the game's estimate, marked with ~.",
+      "zh": "把动作提示里的 + 和 - 符号换成具体数字。用过一次动作后，显示的是角色实际得到的数值，在那之前显示游戏的预估值，前面带 ~。",
+      "text": "행동 툴팁의 +와 - 기호 대신 숫자를 보여 줍니다. 예를 들어 빼기 기호 두 개 대신 포만감 -10으로 표시합니다. 행동을 한 번 사용하고 나면 캐릭터가 실제로 얻은 수치가 표시됩니다. 그 전에는 ~가 붙은 게임의 예상치가 표시됩니다."
+    },
+    "ExactNumbers.config.General.Enabled": {
+      "en": "On (default) shows numbers in place of the + and - marks in the tooltips of object action menus and the crafting table. Off leaves every tooltip as the game draws it.",
+      "zh": "开启时（默认），物件交互菜单和工作台的悬停提示里的 + 和 - 符号会换成具体数字。关闭时，所有提示都保持游戏原样。",
+      "text": "켜면(기본) 물건의 행동 메뉴와 작업대 툴팁에서 +와 - 기호 대신 숫자를 보여 줍니다. 끄면 모든 툴팁이 게임 원래 모습 그대로 표시됩니다."
+    },
+    "ExactNumbers.config.General.ApplyModifiers": {
+      "en": "On (default) scales the numbers by your character's traits, buffs and conditions, the same way the game scales every satiety, mood, energy and life change. Off shows the numbers without that scaling.",
+      "zh": "开启时（默认），数字会按角色的特质、增益和状态换算，和游戏换算每次饱腹、心态、精力、生命变化的方式一样。关闭时显示不计倍率的数字。",
+      "text": "켜면(기본) 캐릭터의 특성, 버프, 상태에 따라 숫자를 보정합니다. 게임이 포만감, 사기, 스태미나, 생명력의 변화를 보정하는 방식과 같습니다. 끄면 보정하지 않은 숫자를 보여 줍니다."
+    },
+    "ExactNumbers.config.General.Measure": {
+      "en": "On (default) records what each action on an object really did to your character. Once you have finished an action, its tooltip shows that number in place of the game's estimate marked with ~. Off shows only the game's estimates and does not record new measurements.",
+      "zh": "开启时（默认），模组会记录每个物件动作实际给角色带来的变化。你完成一次该动作后，提示里就显示这个实测数字，代替游戏标有 ~ 的预估值。关闭时只显示游戏的预估值，也不记录新的实测数字。",
+      "text": "켜면(기본) 물건으로 한 행동이 캐릭터에게 실제로 준 변화를 기록합니다. 행동을 한 번 끝내면 툴팁에 ~가 붙은 게임의 예상치 대신 그 숫자가 표시됩니다. 끄면 게임의 예상치만 보여 주고 새로 측정한 값을 기록하지 않습니다."
+    },
+    "ExactNumbers.config.General.TraceLog": {
+      "en": "On (default), while Measure is also on, the mod writes every stat change of your character to BepInEx/exact-numbers.log, with whether it counted toward a measurement. This helps with bug reports. The file stays under about 10 MB, and one older copy is kept. Off writes only the mod's usual lines to that file.",
+      "zh": "开启时（默认），且 Measure 也开启时，模组会把角色的每次属性变化写入 BepInEx/exact-numbers.log，并注明是否计入实测，方便反馈问题。文件保持在约 10 MB 以内，另留一份旧文件。关闭时，该文件只记录模组的常规信息。",
+      "text": "켜면(기본) Measure도 켜져 있는 동안 캐릭터의 모든 능력치 변화를 BepInEx/exact-numbers.log에 기록하고, 측정에 반영되었는지도 함께 적습니다. 버그를 제보할 때 도움이 됩니다. 파일은 약 10 MB 이하로 유지되며, 이전 파일 하나를 남겨 둡니다. 끄면 이 파일에 모드의 일반 기록만 남깁니다."
+    }
+  }
+}

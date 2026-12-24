@@ -11,7 +11,7 @@ When you hover an action on an object (sleep, eat, reinforce a door), Survival L
 - **Measured numbers**: when you finish using an object, the mod notes what the action really did to your character and shows that from then on, without the `~`. See [Measured and estimated](#measured-and-estimated).
 - **Your character's modifiers**: the game scales every satiety, mood, energy and life change by your character's traits, buffs and conditions. By default the numbers include that scaling. When the scaling changes a number, the chip's hover text also gives the number before scaling. Hover text only shows in tooltips that stay open while you move the mouse onto them. Turn `ApplyModifiers` off to see the numbers unscaled.
 - **Safe fallback**: if anything does not look the way the mod expects, the tooltip stays exactly as the game drew it, or keeps the game's estimate.
-- **English and Simplified Chinese**: the words the mod adds (such as `to` in a range, `/h`, and the hover text) follow the game's language setting. Switch the language in game and the tooltips follow within about a second.
+- **Six languages**: the words the mod adds (such as `to` in a range, `/h`, and the hover text) follow the game's language setting: English, Chinese, Korean, Japanese, Russian or French. Switch the language in game and the tooltips follow within about a second. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 - **A log file**: what the mod set up, your character's ratios whenever they change, and (by default) every stat change of your character are written to `BepInEx\exact-numbers.log`.
 
 There are no hotkeys. Exact Numbers adds no data to your save and does not edit game files. You can remove it at any time.
@@ -60,7 +60,7 @@ A few more things to know:
 
 ## Requirements
 
-- Survival Log 1.2.24402. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.24806. Built for this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game, version `6.0.0-be.788`.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.38.0 or newer. Exact Numbers does not load without it. The Toolkit finds the game's menus and tooltips, passes the numbers to the game's screens, and lets a change to ApplyModifiers on the Mod Manager's Mods screen take effect without a restart.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.

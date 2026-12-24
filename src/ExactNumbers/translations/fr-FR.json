@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "language": "fr-FR",
+  "name": "Français",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "ExactNumbers.Texts.Range": {
+      "en": "{0} to {1}",
+      "zh": "{0} 至 {1}",
+      "text": "{0} à {1}"
+    },
+    "ExactNumbers.Texts.PerHour": {
+      "en": "{0}/h",
+      "zh": "{0}/小时",
+      "text": "{0}/h"
+    },
+    "ExactNumbers.Texts.EstimateTitle": {
+      "en": "~ means this is the game's estimate.",
+      "zh": "~ 表示这是游戏的预估值。",
+      "text": "~ signifie que c'est l'estimation du jeu."
+    },
+    "ExactNumbers.Texts.FillToNote": {
+      "en": "This action tops the stat up to a set level, so how much it adds depends on where the stat starts.",
+      "zh": "此动作会把该属性补到一定数值，实际增加多少取决于开始时的数值。",
+      "text": "Cette action remonte la statistique jusqu'à un niveau fixe, donc le gain dépend de sa valeur de départ."
+    },
+    "ExactNumbers.Texts.ListedBeforeModifiers": {
+      "en": "Before your modifiers, the game lists {0}.",
+      "zh": "计入角色倍率前，游戏列出的是 {0}。",
+      "text": "Avant vos modificateurs, le jeu indique {0}."
+    },
+    "ExactNumbers.Texts.MeasuredPerHour.One": {
+      "en": "Measured over {0} use, shown per in-game hour.",
+      "zh": "根据 {0} 次使用实测，按游戏内每小时计算。",
+      "text": "Mesuré sur {0} utilisation, affiché par heure dans le jeu."
+    },
+    "ExactNumbers.Texts.MeasuredPerHour.Many": {
+      "en": "Measured over {0} uses, shown per in-game hour.",
+      "zh": "根据 {0} 次使用实测，按游戏内每小时计算。",
+      "text": "Mesuré sur {0} utilisations, affiché par heure dans le jeu.",
+      "counts": {
+        "one": "Mesuré sur {0} utilisation, affiché par heure dans le jeu.",
+        "other": "Mesuré sur {0} utilisations, affiché par heure dans le jeu."
+      }
+    },
+    "ExactNumbers.Texts.MeasuredPerUse.One": {
+      "en": "Measured over {0} use, shown as the total for one use.",
+      "zh": "根据 {0} 次使用实测，为每次使用的总量。",
+      "text": "Mesuré sur {0} utilisation, affiché en total pour une utilisation."
+    },
+    "ExactNumbers.Texts.MeasuredPerUse.Many": {
+      "en": "Measured over {0} uses, shown as the total for one use.",
+      "zh": "根据 {0} 次使用实测，为每次使用的总量。",
+      "text": "Mesuré sur {0} utilisations, affiché en total pour une utilisation.",
+      "counts": {
+        "one": "Mesuré sur {0} utilisation, affiché en total pour une utilisation.",
+        "other": "Mesuré sur {0} utilisations, affiché en total pour une utilisation."
+      }
+    },
+    "ExactNumbers.Texts.BeforeModifiers": {
+      "en": "Before your modifiers, it is {0}.",
+      "zh": "计入角色倍率前为 {0}。",
+      "text": "Avant vos modificateurs, la valeur est de {0}."
+    },
+    "ExactNumbers.about.Name": {
+      "en": "Exact Numbers",
+      "zh": "精确数值",
+      "text": "Exact Numbers"
+    },
+    "ExactNumbers.about.Description": {
+      "en": "Shows numbers instead of the + and - marks in action tooltips, like -10 satiety instead of two minus signs. Once you have used an action, the number is what your character really got. Until then it is the game's estimate, marked with ~.",
+      "zh": "把动作提示里的 + 和 - 符号换成具体数字。用过一次动作后，显示的是角色实际得到的数值，在那之前显示游戏的预估值，前面带 ~。",
+      "text": "Affiche des nombres à la place des signes + et - dans les infobulles d'action, comme -10 de satiété au lieu de deux signes moins. Une fois l'action utilisée, le nombre est ce que votre personnage a vraiment reçu. Avant cela, c'est l'estimation du jeu, marquée d'un ~."
+    },
+    "ExactNumbers.config.General.Enabled": {
+      "en": "On (default) shows numbers in place of the + and - marks in the tooltips of object action menus and the crafting table. Off leaves every tooltip as the game draws it.",
+      "zh": "开启时（默认），物件交互菜单和工作台的悬停提示里的 + 和 - 符号会换成具体数字。关闭时，所有提示都保持游戏原样。",
+      "text": "Activé (par défaut) : affiche des nombres à la place des signes + et - dans les infobulles des menus d'action des objets et de l'établi. Désactivé : toutes les infobulles restent telles que le jeu les affiche."
+    },
+    "ExactNumbers.config.General.ApplyModifiers": {
+      "en": "On (default) scales the numbers by your character's traits, buffs and conditions, the same way the game scales every satiety, mood, energy and life change. Off shows the numbers without that scaling.",
+      "zh": "开启时（默认），数字会按角色的特质、增益和状态换算，和游戏换算每次饱腹、心态、精力、生命变化的方式一样。关闭时显示不计倍率的数字。",
+      "text": "Activé (par défaut) : ajuste les nombres selon les traits, les bonus et les états de votre personnage, comme le jeu ajuste chaque changement de satiété, de moral, d'endurance et de vie. Désactivé : affiche les nombres sans cet ajustement."
+    },
+    "ExactNumbers.config.General.Measure": {
+      "en": "On (default) records what each action on an object really did to your character. Once you have finished an action, its tooltip shows that number in place of the game's estimate marked with ~. Off shows only the game's estimates and does not record new measurements.",
+      "zh": "开启时（默认），模组会记录每个物件动作实际给角色带来的变化。你完成一次该动作后，提示里就显示这个实测数字，代替游戏标有 ~ 的预估值。关闭时只显示游戏的预估值，也不记录新的实测数字。",
+      "text": "Activé (par défaut) : enregistre l'effet réel de chaque action sur un objet pour votre personnage. Une fois l'action terminée, son infobulle affiche ce nombre à la place de l'estimation du jeu marquée d'un ~. Désactivé : affiche seulement les estimations du jeu et n'enregistre pas de nouvelles mesures."
+    },
+    "ExactNumbers.config.General.TraceLog": {
+      "en": "On (default), while Measure is also on, the mod writes every stat change of your character to BepInEx/exact-numbers.log, with whether it counted toward a measurement. This helps with bug reports. The file stays under about 10 MB, and one older copy is kept. Off writes only the mod's usual lines to that file.",
+      "zh": "开启时（默认），且 Measure 也开启时，模组会把角色的每次属性变化写入 BepInEx/exact-numbers.log，并注明是否计入实测，方便反馈问题。文件保持在约 10 MB 以内，另留一份旧文件。关闭时，该文件只记录模组的常规信息。",
+      "text": "Activé (par défaut), et si Measure l'est aussi : le mod écrit chaque changement de statistique de votre personnage dans BepInEx/exact-numbers.log, en précisant s'il a compté dans une mesure. Cela aide pour les rapports de bugs. Le fichier reste sous environ 10 Mo, et une copie plus ancienne est gardée. Désactivé : seules les lignes habituelles du mod sont écrites dans ce fichier."
+    }
+  }
+}

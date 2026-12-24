@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "language": "ru-RU",
+  "name": "Русский",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "ExactNumbers.Texts.Range": {
+      "en": "{0} to {1}",
+      "zh": "{0} 至 {1}",
+      "text": "от {0} до {1}"
+    },
+    "ExactNumbers.Texts.PerHour": {
+      "en": "{0}/h",
+      "zh": "{0}/小时",
+      "text": "{0}/ч"
+    },
+    "ExactNumbers.Texts.EstimateTitle": {
+      "en": "~ means this is the game's estimate.",
+      "zh": "~ 表示这是游戏的预估值。",
+      "text": "~ означает, что это оценка игры."
+    },
+    "ExactNumbers.Texts.FillToNote": {
+      "en": "This action tops the stat up to a set level, so how much it adds depends on where the stat starts.",
+      "zh": "此动作会把该属性补到一定数值，实际增加多少取决于开始时的数值。",
+      "text": "Это действие восполняет характеристику до заданного уровня, поэтому прибавка зависит от начального значения."
+    },
+    "ExactNumbers.Texts.ListedBeforeModifiers": {
+      "en": "Before your modifiers, the game lists {0}.",
+      "zh": "计入角色倍率前，游戏列出的是 {0}。",
+      "text": "Без учёта ваших модификаторов игра указывает {0}."
+    },
+    "ExactNumbers.Texts.MeasuredPerHour.One": {
+      "en": "Measured over {0} use, shown per in-game hour.",
+      "zh": "根据 {0} 次使用实测，按游戏内每小时计算。",
+      "text": "Измерено за {0} использование, показано в расчёте на игровой час."
+    },
+    "ExactNumbers.Texts.MeasuredPerHour.Many": {
+      "en": "Measured over {0} uses, shown per in-game hour.",
+      "zh": "根据 {0} 次使用实测，按游戏内每小时计算。",
+      "text": "Измерено за {0} использований, показано в расчёте на игровой час.",
+      "counts": {
+        "one": "Измерено за {0} использование, показано в расчёте на игровой час.",
+        "few": "Измерено за {0} использования, показано в расчёте на игровой час.",
+        "many": "Измерено за {0} использований, показано в расчёте на игровой час.",
+        "other": "Измерено за {0} использования, показано в расчёте на игровой час."
+      }
+    },
+    "ExactNumbers.Texts.MeasuredPerUse.One": {
+      "en": "Measured over {0} use, shown as the total for one use.",
+      "zh": "根据 {0} 次使用实测，为每次使用的总量。",
+      "text": "Измерено за {0} использование, показан итог за один раз."
+    },
+    "ExactNumbers.Texts.MeasuredPerUse.Many": {
+      "en": "Measured over {0} uses, shown as the total for one use.",
+      "zh": "根据 {0} 次使用实测，为每次使用的总量。",
+      "text": "Измерено за {0} использований, показан итог за один раз.",
+      "counts": {
+        "one": "Измерено за {0} использование, показан итог за один раз.",
+        "few": "Измерено за {0} использования, показан итог за один раз.",
+        "many": "Измерено за {0} использований, показан итог за один раз.",
+        "other": "Измерено за {0} использования, показан итог за один раз."
+      }
+    },
+    "ExactNumbers.Texts.BeforeModifiers": {
+      "en": "Before your modifiers, it is {0}.",
+      "zh": "计入角色倍率前为 {0}。",
+      "text": "Без учёта ваших модификаторов: {0}."
+    },
+    "ExactNumbers.about.Name": {
+      "en": "Exact Numbers",
+      "zh": "精确数值",
+      "text": "Exact Numbers"
+    },
+    "ExactNumbers.about.Description": {
+      "en": "Shows numbers instead of the + and - marks in action tooltips, like -10 satiety instead of two minus signs. Once you have used an action, the number is what your character really got. Until then it is the game's estimate, marked with ~.",
+      "zh": "把动作提示里的 + 和 - 符号换成具体数字。用过一次动作后，显示的是角色实际得到的数值，在那之前显示游戏的预估值，前面带 ~。",
+      "text": "Показывает числа вместо знаков + и - в подсказках действий, например -10 к сытости вместо двух минусов. Когда вы хотя бы раз выполнили действие, число показывает, что ваш персонаж получил на самом деле. До этого показана оценка игры со знаком ~."
+    },
+    "ExactNumbers.config.General.Enabled": {
+      "en": "On (default) shows numbers in place of the + and - marks in the tooltips of object action menus and the crafting table. Off leaves every tooltip as the game draws it.",
+      "zh": "开启时（默认），物件交互菜单和工作台的悬停提示里的 + 和 - 符号会换成具体数字。关闭时，所有提示都保持游戏原样。",
+      "text": "Если включено (по умолчанию), в подсказках меню действий с предметами и верстака вместо знаков + и - показаны числа. Если выключено, все подсказки остаются такими, как в игре."
+    },
+    "ExactNumbers.config.General.ApplyModifiers": {
+      "en": "On (default) scales the numbers by your character's traits, buffs and conditions, the same way the game scales every satiety, mood, energy and life change. Off shows the numbers without that scaling.",
+      "zh": "开启时（默认），数字会按角色的特质、增益和状态换算，和游戏换算每次饱腹、心态、精力、生命变化的方式一样。关闭时显示不计倍率的数字。",
+      "text": "Если включено (по умолчанию), числа учитывают черты, баффы и состояния вашего персонажа, так же как игра пересчитывает каждое изменение сытости, морали, выносливости и жизни. Если выключено, числа показаны без этого пересчёта."
+    },
+    "ExactNumbers.config.General.Measure": {
+      "en": "On (default) records what each action on an object really did to your character. Once you have finished an action, its tooltip shows that number in place of the game's estimate marked with ~. Off shows only the game's estimates and does not record new measurements.",
+      "zh": "开启时（默认），模组会记录每个物件动作实际给角色带来的变化。你完成一次该动作后，提示里就显示这个实测数字，代替游戏标有 ~ 的预估值。关闭时只显示游戏的预估值，也不记录新的实测数字。",
+      "text": "Если включено (по умолчанию), мод записывает, что каждое действие с предметом на самом деле дало вашему персонажу. Когда вы завершите действие хотя бы раз, в его подсказке появится это число вместо оценки игры со знаком ~. Если выключено, показаны только оценки игры, а новые измерения не записываются."
+    },
+    "ExactNumbers.config.General.TraceLog": {
+      "en": "On (default), while Measure is also on, the mod writes every stat change of your character to BepInEx/exact-numbers.log, with whether it counted toward a measurement. This helps with bug reports. The file stays under about 10 MB, and one older copy is kept. Off writes only the mod's usual lines to that file.",
+      "zh": "开启时（默认），且 Measure 也开启时，模组会把角色的每次属性变化写入 BepInEx/exact-numbers.log，并注明是否计入实测，方便反馈问题。文件保持在约 10 MB 以内，另留一份旧文件。关闭时，该文件只记录模组的常规信息。",
+      "text": "Если включено (по умолчанию) и Measure тоже включён, мод записывает каждое изменение характеристик вашего персонажа в BepInEx/exact-numbers.log и отмечает, учтено ли оно в измерении. Это помогает при сообщениях об ошибках. Размер файла не превышает примерно 10 МБ, хранится также одна старая копия. Если выключено, в этот файл попадают только обычные записи мода."
+    }
+  }
+}
