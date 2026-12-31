@@ -16,7 +16,7 @@ When you hover an action on an object, Survival Log shows what it does to satiet
 [/list]
 No hotkeys. Exact Numbers adds no data to your save and does not edit game files. You can remove it at any time.
 
-Works in English, Chinese, Korean, Japanese, Russian and French: the hover text and the words in the chips follow the game's language. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
+Works in English, Chinese, Korean, Japanese, Russian, French and Spanish: the hover text and the words in the chips follow the game's language. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Measured and estimated[/size]
 A number with ~ in front is the game's estimate. A number without it was measured.
@@ -91,7 +91,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-ExactNumb
 [/list]
 没有快捷键。Exact Numbers 不会往存档里添加任何内容，也不会修改游戏文件，随时可以移除。
 
-支持英文、中文、韩文、日文、俄文和法文：悬停提示和标签里的文字会跟随游戏的语言设置。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
+支持英文、中文、韩文、日文、俄文、法文和西班牙文：悬停提示和标签里的文字会跟随游戏的语言设置。韩文、日文、俄文、法文和西班牙文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本（西班牙文需要 0.53.1）。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]实测值与预估值[/size]
 前面带 ~ 的数字是游戏的预估值，不带 ~ 的是实测值。

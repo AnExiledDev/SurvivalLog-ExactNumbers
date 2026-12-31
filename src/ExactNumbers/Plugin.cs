@@ -20,7 +20,7 @@ namespace ExactNumbers;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.exactnumbers";
-    private const string Version = "0.3.11";
+    private const string Version = "0.3.12";
 
     /// <summary>Exiled's Toolkit: page messages, the page script's install, live settings and the game reads all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
